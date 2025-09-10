@@ -8,8 +8,18 @@ public class Custumer {
     private int id;
     private String name;
     private boolean active;
-    private final List<Product> products = new ArrayList<>(); // sozdaem korzinu dlya polzovatelya , final eto konstanta
+    private  List<Product> products = new ArrayList<>(); // sozdaem korzinu dlya polzovatelya , final eto konstanta
+public  Custumer() {
+}
 
+    public Custumer(String name) {
+        this.name = name;
+    }
+
+    public Custumer(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
 
     public int getId() {
         return id;
@@ -37,6 +47,11 @@ public class Custumer {
 
     public List<Product> getProducts() {
         return products;
+    }
+
+
+    public void setProducts(List<Product> products) {
+        this.products = products;
     }
 
     @Override

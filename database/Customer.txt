@@ -1,0 +1,16 @@
+[ {
+  "id" : 1,
+  "name" : "Vova",
+  "active" : true,
+  "products" : [ ]
+}, {
+  "id" : 2,
+  "name" : null,
+  "active" : false,
+  "products" : [ ]
+}, {
+  "id" : 3,
+  "name" : null,
+  "active" : false,
+  "products" : [ ]
+} ]

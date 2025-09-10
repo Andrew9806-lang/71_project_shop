@@ -1,0 +1,16 @@
+[ {
+  "id" : 1,
+  "title" : "Yabloko",
+  "price" : 75.0,
+  "active" : true
+}, {
+  "id" : 2,
+  "title" : "Vinograd",
+  "price" : 175.0,
+  "active" : true
+}, {
+  "id" : 3,
+  "title" : "Apelsin",
+  "price" : 75.0,
+  "active" : true
+} ]
