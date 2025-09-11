@@ -19,38 +19,41 @@ Servis ne dolzhen obrashatsya v bazu dannih napryamuyu , vmesto etogo on dolzhen
 public class ProductService {
     private final ProductRepasitory repository;
 
+
     public ProductService() throws IOException {
         repository = new ProductRepasitory();
-
     }
 
-    // sohranit produkt v bazedannih pri sohranenii aktiven
-    public Product save(Product product) throws IOException, ProductSaveException {
+    //   Сохранить продукт в базе данных (при сохранении продукт автоматически считается активным).
+    public Product save(Product product) throws ProductSaveException, IOException {
         if (product == null) {
-            throw new ProductSaveException("Produkt ne mozhet bit null"); // proveryaem chtob bil produkt
+            throw new ProductSaveException("Продукт не может быть null");
         }
+
         String title = product.getTitle();
         if (title == null || title.trim().isEmpty()) {
-            throw new ProductSaveException("Naiminovanie producta ne mozhet bit pustim"); // proveryaem nazvanie
+            throw new ProductSaveException("Наименование продукта не может быть пустым");
         }
+
         if (product.getPrice() <= 0) {
-            throw new ProductSaveException("Cena produkta ne mozhet bit otricatelnoi");
+            throw new ProductSaveException("Цена продукта не должна быть отрицательной");
         }
+
         product.setActive(true);
         return repository.save(product);
     }
 
-    // vernut vse produkti s bazi dannih,
-    // Вернуть все продукты из базы данных (активные).
+    //   Вернуть все продукты из базы данных (активные).
     public List<Product> getAllActiveProducts() throws IOException {
         return repository.findAll()
                 .stream()
                 .filter(Product::isActive)
-//        .filter(x -> x.isActive())
+//                .filter(x -> x.isActive())
                 .toList();
     }
 
-    public Product getActiveById(int id) throws IOException, ProductNotFoundException {
+    //   Вернуть один продукт из базы данных по его идентификатору (если он активен).
+    public Product getActiveProductById(int id) throws IOException, ProductNotFoundException {
         Product product = repository.findById(id);
 
         if (product == null || !product.isActive()) {
@@ -58,56 +61,66 @@ public class ProductService {
         }
         return product;
     }
-    // izmenit odin produkt v baze dannih po ego id
+
+    //   Изменить один продукт в базе данных по его идентификатору.
     public void update(Product product) throws ProductUpdateException, IOException {
-        if (product == null){
-            throw new ProductUpdateException("Product ne mozhet bit null");
-        }
-        if (product.getPrice()<= 0){
-            throw new ProductUpdateException("cena producta dolzhna bit polozhitelnya");
-        }
-        repository.update(product);
-    }
-    // udalyat product iz bazi dannih po ego id
-    // po trbovaniyu dolzhno proishodit soft udaleniya - eto ne polnoe udalenie
-    // eto izmeneniya statusa aktivnosti
-    public void deletebyId(int id) throws IOException, ProductNotFoundException {
-        getActiveById(id).setActive(false);
-    }
-    // udalit product s bazi dannih po naimenavaniyu
-    public void deleteByTitle(String title) throws IOException {
-        getAllActiveProducts().stream()
-                .filter(x->x.getTitle().equals(title))
-                .forEach(x->x.setActive(false));
-    }
-    //vostanovit udalenniy produkt po id v baze dannih
-    public void restoreByid(int id) throws IOException, ProductNotFoundException {
-        Product product= repository.findById(id);
-        if (product!= null){
-            product.setActive(true);
-        }else {
-            throw new ProductNotFoundException(id);
+        if (product == null) {
+            throw new ProductUpdateException("Продукт не может быть null");
         }
 
+        if (product.getPrice() <= 0) {
+            throw new ProductUpdateException("Цена продукта должна быть положительной");
+        }
+
+        repository.update(product);
     }
-    public int getActiveProductsCount() throws IOException{
+
+    //   Удалить продукт из базы данных по его идентификатору.
+//   По требованиям должно происходить soft удаление - изменение статуса активности продукта
+    public void deleteById(int id) throws IOException, ProductNotFoundException {
+        getActiveProductById(id).setActive(false);
+    }
+
+    //   Удалить продукт из базы данных по его наименованию.
+    public void deleteByTitle(String title) throws IOException {
+        getAllActiveProducts()
+                .stream()
+                .filter(x -> x.getTitle().equals(title))
+                .forEach(x -> x.setActive(false));
+    }
+
+    //   Восстановить удалённый продукт в базе данных по его идентификатору.
+    public void restoreById(int id) throws IOException, ProductNotFoundException {
+        Product product = repository.findById(id);
+
+        if (product != null) {
+            product.setActive(true);
+        } else {
+            throw new ProductNotFoundException(id);
+        }
+    }
+
+    //   Вернуть общее количество продуктов в базе данных (активных).
+    public int getActiveProductsCount() throws IOException {
         return getAllActiveProducts().size();
     }
-    // vernut summarnuyu stoimost vseh produktov
-    public double getActiveProductstotalCost() throws IOException {
-        return getAllActiveProducts().stream()
+
+    //   Вернуть суммарную стоимость всех продуктов в базе данных (активных).
+    public double getActiveProductsTotalCost() throws IOException {
+        return getAllActiveProducts()
+                .stream()
                 .mapToDouble(Product::getPrice)
                 .sum();
     }
-    //vernet srednuyu stoimost produktov v baze dannih  iz aktivnih
+
+    //   Вернуть среднюю стоимость продукта в базе данных (из активных)
     public double getActiveProductsAveragePrice() throws IOException {
         int productCount = getActiveProductsCount();
-        if (productCount==0){
+
+        if (productCount == 0) {
             return 0.0;
         }
-        return getActiveProductstotalCost()/ productCount;
+
+        return getActiveProductsTotalCost()/productCount;
     }
-
 }
-
-

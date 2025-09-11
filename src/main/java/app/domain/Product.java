@@ -8,6 +8,10 @@ public class Product {
     private double price;
     private boolean active;
 
+    public Product() {
+    }
+
+
     public Product(String title, double price) {
         this.title = title;
         this.price = price;
@@ -25,8 +29,6 @@ public class Product {
         this.active = active;
     }
 
-    public Product() { // select none
-    }
 
     public int getId() {
         return id;
@@ -74,6 +76,6 @@ public class Product {
 
     @Override
     public String toString() {
-        return String.format("Product : id - %d,naiminovanie product - %s, cena - %.2f,aktiven - %b.",id,title,price,active);
+        return String.format("Product : id - %d,naiminovanie product - %s, cena - %.2f,aktiven - %b.", id, title, price, active);
     }
 }
