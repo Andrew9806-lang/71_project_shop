@@ -24,10 +24,10 @@ public class ProductRepasitory {
     // Конструктор
     // В этом конструкторе мы инициализируем все поля репозитория
     public ProductRepasitory() throws IOException {
-        database = new File("database/product.txt"); // ukazivaem s kakim failom rabotaem
-        mapper = new ObjectMapper(); // ukazivaem chto s mapper rabotaem
+        database = new File("database/product.txt");
+        mapper = new ObjectMapper();
 
-        mapper.enable(SerializationFeature.INDENT_OUTPUT); // eto dlya krasoti
+        mapper.enable(SerializationFeature.INDENT_OUTPUT);
 
         // Выясняем, какой идетификатор в БД на данный момент максимальный
         List<Product> products = findAll();
@@ -50,12 +50,13 @@ public class ProductRepasitory {
     // Чтение всех продуктов из БД
     public List<Product> findAll() throws IOException {
         try {
-            Product[] products = mapper.readValue(database, Product[].class);// nado preobrazovat v massiv dlya chteniya
-            return new ArrayList<>(Arrays.asList(products));// peredelivaem massiv v spisok
-        } catch (MismatchedInputException e) { // eto esli fail pustoi ili nesootvestvuet to programma vernet i ne udadet
-            return new ArrayList<>(); // vernet noviy pustoi spisok
+            Product[] products = mapper.readValue(database, Product[].class);
+            return new ArrayList<>(Arrays.asList(products));
+        } catch (MismatchedInputException e) {
+            return new ArrayList<>();
         }
     }
+
     // Чтение одного продукта по id
     public Product findById(int id) throws IOException {
         return findAll()
@@ -87,4 +88,3 @@ public class ProductRepasitory {
         mapper.writeValue(database, products);
     }
 }
-

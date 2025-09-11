@@ -109,13 +109,13 @@ public class CustomerService {
     //dobavit tovar v korzinu pokupatelya po id esli oba aktivni
     public void addProductToCostomerCart(int customerId,int productId) throws CustomerNotFound, IOException, ProductNotFoundException {
         Custumer customer = getActiveCustomerById(customerId);
-        Product product = productService.getActiveById(productId);
+        Product product = productService.getActiveProductById(productId);
         customer.getProducts().add(product);
     }
     // udalit tovar iz korzini po ego id
     public void removeProductFromCustomerCart(int customerid,int productId) throws CustomerNotFound, IOException, ProductNotFoundException {
         Custumer customer = getActiveCustomerById(customerid);
-        Product product = productService.getActiveById(productId);
+        Product product = productService.getActiveProductById(productId);
         customer.getProducts().remove(product);
     }
     // polnostyu ochitit korzinu pokupatelya po ego id
