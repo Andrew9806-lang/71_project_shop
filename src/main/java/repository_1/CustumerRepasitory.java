@@ -68,13 +68,21 @@ public class CustumerRepasitory {
 
     public void update(Custumer customer) throws IOException {
         int id = customer.getId();
+        boolean activ = customer.isActive();
         String newName = customer.getName();
+        List<Product>products = customer.getProducts();
 
         List<Custumer> customers = findAll();
         customers
                 .stream()
                 .filter(x -> x.getId() == id)
-                .forEach(x -> x.setName(newName));
+                .forEach(x -> {
+                    x.setName(newName);
+                    x.setActive(activ);
+                    // proverit uslovie
+                        x.setProducts(products);
+                    }
+                );
 
         mapper.writeValue(database, customers);
     }

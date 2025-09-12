@@ -40,7 +40,7 @@ import java.util.List;
             service.deleteById(id);
         }
 
-        public void deleteByTitle(String title) throws IOException {
+        public void deleteByTitle(String title) throws IOException, ProductNotFoundException {
             service.deleteByTitle(title);
         }
 

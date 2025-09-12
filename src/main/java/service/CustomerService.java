@@ -58,27 +58,38 @@ public class CustomerService {
         if (name == null || name.trim().isEmpty()) {
             throw new CustomerUpdateException("Naiminovanie producta ne mozhet bit pustim"); // proveryaem nazvanie
         }
+        customer.setActive(true);
         repository.update(customer);
 
     }
     //udalit pokupatelya po id
     public void deleteById(int id) throws CustomerNotFound, IOException {
-        getActiveCustomerById(id).setActive(false);
+        Custumer customer = getActiveCustomerById(id);
+        customer.setActive(false);
+        repository.update(customer);
     }
     // udalenie v baze dannih po imeni pokupatelya
-    public void deleteByName(String name) throws IOException {
-        getAllActiveCustomer().stream()
+    public void deleteByName(String name) throws IOException, CustomerNotFound {
+        Custumer customer = getAllActiveCustomer()
+        .stream()
                 .filter(x->x.getName().equals(name))
-                .forEach(x->x.setActive(false));
+                .peek(x->x.setActive(false))
+                .findFirst()
+                .orElseThrow(
+                        ()->new CustomerNotFound(name)
+                );
+        repository.update(customer);
     }
     // vostanovit udalennogo pokupatelya  v baze dannih po ego id
     public void restoreById(int id) throws IOException, CustomerNotFound {
         Custumer customer = repository.findById(id);
         if (customer != null){
             customer.setActive(true);
+            repository.update(customer);
 
         }else {
             throw new CustomerNotFound(id);
+
         }
     }
     // vernut obshee kolichestvo pokupatelei v baze dannih
@@ -111,6 +122,7 @@ public class CustomerService {
         Custumer customer = getActiveCustomerById(customerId);
         Product product = productService.getActiveProductById(productId);
         customer.getProducts().add(product);
+        repository.update(customer);
     }
     // udalit tovar iz korzini po ego id
     public void removeProductFromCustomerCart(int customerid,int productId) throws CustomerNotFound, IOException, ProductNotFoundException {
@@ -120,7 +132,9 @@ public class CustomerService {
     }
     // polnostyu ochitit korzinu pokupatelya po ego id
     public void ClearCustomerCart(int id) throws CustomerNotFound, IOException {
-        getActiveCustomerById(id).getProducts().clear();
+        Custumer customer = getActiveCustomerById(id);
+        customer.getProducts().clear();
+        repository.update(customer);
     }
 
 }

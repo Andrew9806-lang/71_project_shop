@@ -1,22 +1,27 @@
 [ {
   "id" : 1,
   "name" : "Vova",
-  "active" : true,
-  "products" : [ ]
-}, {
-  "id" : 2,
-  "name" : null,
   "active" : false,
   "products" : [ ]
 }, {
+  "id" : 2,
+  "name" : "Petya",
+  "active" : true,
+  "products" : [ {
+    "id" : 1,
+    "title" : "Yabloko",
+    "price" : 75.0,
+    "active" : true
+  } ]
+}, {
   "id" : 3,
-  "name" : null,
+  "name" : "Masha",
   "active" : false,
   "products" : [ ]
 }, {
   "id" : 4,
   "name" : "Vova",
-  "active" : true,
+  "active" : false,
   "products" : [ ]
 }, {
   "id" : 5,
@@ -27,5 +32,40 @@
   "id" : 6,
   "name" : null,
   "active" : false,
+  "products" : [ ]
+}, {
+  "id" : 7,
+  "name" : "Vova",
+  "active" : true,
+  "products" : [ ]
+}, {
+  "id" : 8,
+  "name" : null,
+  "active" : false,
+  "products" : [ ]
+}, {
+  "id" : 9,
+  "name" : null,
+  "active" : false,
+  "products" : [ ]
+}, {
+  "id" : 10,
+  "name" : "Vova",
+  "active" : true,
+  "products" : [ ]
+}, {
+  "id" : 11,
+  "name" : null,
+  "active" : false,
+  "products" : [ ]
+}, {
+  "id" : 12,
+  "name" : null,
+  "active" : false,
+  "products" : [ ]
+}, {
+  "id" : 13,
+  "name" : "Pavel",
+  "active" : true,
   "products" : [ ]
 } ]

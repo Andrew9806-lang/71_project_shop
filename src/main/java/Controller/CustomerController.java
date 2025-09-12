@@ -44,7 +44,7 @@ public class CustomerController {
 
         }
 
-        public void deleteByName(String name) throws IOException {
+        public void deleteByName(String name) throws IOException, CustomerNotFound {
             service.deleteByName(name);
 
         }

@@ -202,12 +202,14 @@ public class Client {
                     case "11":
                         System.out.println("Vvedite id pokupatelya");
                         int customerid = Integer.parseInt(scanner.nextLine());
+                        System.out.println("Vvedite id producta");
                         int productid = Integer.parseInt(scanner.nextLine());
                         customerController.addProductToCostomerCart(customerid,productid);
                         break;
                     case "12":
                         System.out.println("Vvedite id pokupatelya");
                          customerid = Integer.parseInt(scanner.nextLine());
+                        System.out.println("Vvedite id produkta");
                         productid = Integer.parseInt(scanner.nextLine());
                         customerController.removeProductFromCustomerCart(customerid,productid);
                         break;
